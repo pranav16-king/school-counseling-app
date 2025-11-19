@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Career Counseling Platform{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-50 text-gray-900">
+    <nav class="bg-white border-b sticky top-0 z-10">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="{{ url_for('index') }}" class="font-bold text-xl">SchoolCareers</a>
+            <div class="space-x-4">
+                <a href="{{ url_for('index') }}" class="hover:underline">Home</a>
+                <a href="{{ url_for('contact') }}" class="hover:underline">Contact</a>
+                {% if session.get('user') %}
+                    <a href="{{ url_for('dashboard') }}" class="hover:underline">Dashboard</a>
+                    <a href="{{ url_for('logout') }}" class="text-red-600 hover:underline">Logout</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="hover:underline">Login</a>
+                    <a href="{{ url_for('signup') }}" class="px-3 py-1 bg-blue-600 text-white rounded-lg">Sign up</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+    <main class="max-w-6xl mx-auto p-4">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="space-y-2 my-4">
+                {% for cat, msg in messages %}
+                  <div class="p-3 rounded-lg {{ 'bg-green-100 text-green-800' if cat=='success' else ('bg-red-100 text-red-800' if cat=='error' else 'bg-blue-100 text-blue-800') }}">{{ msg }}</div>
+                {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

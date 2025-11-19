@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Login · SchoolCareers{% endblock %}
+{% block content %}
+<div class="max-w-md mx-auto bg-white p-6 rounded-xl shadow">
+    <h2 class="text-2xl font-bold mb-4">Welcome back</h2>
+    <form method="POST" class="space-y-4">
+        <div>
+            <label class="block text-sm">Email</label>
+            <input name="email" type="email" class="w-full border rounded-lg p-2" required />
+        </div>
+        <div>
+            <label class="block text-sm">Password</label>
+            <input name="password" type="password" class="w-full border rounded-lg p-2" required />
+        </div>
+        <button class="w-full py-2 bg-blue-600 text-white rounded-lg">Login</button>
+    </form>
+    <p class="text-sm text-gray-600 mt-3">New here?
+        <a href="{{ url_for('signup') }}" class="text-blue-700 underline">Create an account</a>
+    </p>
+</div>
+{% endblock %}

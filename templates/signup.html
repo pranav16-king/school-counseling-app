@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Sign up · SchoolCareers{% endblock %}
+{% block content %}
+<div class="max-w-lg mx-auto bg-white p-6 rounded-xl shadow">
+    <h2 class="text-2xl font-bold mb-4">Create your account</h2>
+    <form method="POST" class="space-y-4">
+        <div>
+            <label class="block text-sm">Name</label>
+            <input name="name" class="w-full border rounded-lg p-2" required />
+        </div>
+        <div>
+            <label class="block text-sm">Email</label>
+            <input name="email" type="email" class="w-full border rounded-lg p-2" required />
+        </div>
+        <div>
+            <label class="block text-sm">Password</label>
+            <input name="password" type="password" class="w-full border rounded-lg p-2" required />
+        </div>
+        <div>
+            <label class="block text-sm">Role</label>
+            <select name="role" class="w-full border rounded-lg p-2">
+                <option value="student">Student</option>
+                <option value="counselor">Counselor</option>
+                <option value="admin">Admin</option>
+            </select>
+        </div>
+        <button class="w-full py-2 bg-blue-600 text-white rounded-lg">Sign up</button>
+    </form>
+    <p class="text-sm text-gray-600 mt-3">Already have an account?
+        <a href="{{ url_for('login') }}" class="text-blue-700 underline">Login</a>
+    </p>
+</div>
+{% endblock %}

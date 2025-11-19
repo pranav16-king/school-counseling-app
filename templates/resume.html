@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Resume Analysis · SchoolCareers{% endblock %}
+{% block content %}
+<div class="grid md:grid-cols-2 gap-6">
+    <div class="bg-white p-5 rounded-xl shadow">
+        <h2 class="font-semibold mb-3">Upload Resume</h2>
+        <form method="POST" enctype="multipart/form-data" class="space-y-3">
+            <input type="file" name="resume" class="w-full" required />
+            <button class="px-4 py-2 bg-blue-600 text-white rounded-lg">Analyze</button>
+        </form>
+        {% if filename %}
+          <p class="text-sm text-gray-600 mt-2">Last uploaded: <a class="underline" href="{{ url_for('serve_upload', fname=filename) }}">{{ filename }}</a></p>
+        {% endif %}
+    </div>
+
+    <div class="bg-white p-5 rounded-xl shadow">
+        <h2 class="font-semibold mb-3">Results</h2>
+        {% if analysis %}
+          <p class="mb-2">Score: <span class="font-bold">{{ analysis.score }}/100</span></p>
+          <ul class="list-disc ml-6 mb-3">
+            {% for k, v in analysis.keywords.items() %}
+              <li>{{ k|capitalize }}: {{ v }}</li>
+            {% endfor %}
+          </ul>
+          {% if analysis.suggestions %}
+            <div class="bg-yellow-50 p-3 rounded-lg">
+                <h3 class="font-semibold mb-2">Suggestions</h3>
+                <ul class="list-disc ml-6">
+                  {% for s in analysis.suggestions %}
+                    <li>{{ s }}</li>
+                  {% endfor %}
+                </ul>
+            </div>
+          {% else %}
+            <p>Looks good! Consider tailoring for specific roles.</p>
+          {% endif %}
+        {% else %}
+          <p class="text-gray-600">Upload a resume to see analysis.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

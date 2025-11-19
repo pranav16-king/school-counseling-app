@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Home · SchoolCareers{% endblock %}
+{% block content %}
+<section class="grid md:grid-cols-2 gap-8 items-center">
+    <div>
+        <h1 class="text-4xl font-extrabold mb-4">Career Counseling & Guidance Platform</h1>
+        <p class="text-lg text-gray-700 mb-6">
+            Personalized guidance for students. Connect with counselors, explore careers, track progress,
+            and get resume insights.
+        </p>
+        <div class="space-x-3">
+            <a href="{{ url_for('signup') }}" class="px-5 py-3 bg-blue-600 text-white rounded-xl">Get Started</a>
+            <a href="{{ url_for('login') }}" class="px-5 py-3 bg-gray-200 rounded-xl">I have an account</a>
+        </div>
+    </div>
+    <div class="bg-white rounded-2xl shadow p-6">
+        <ul class="space-y-3">
+            <li>✔ Student Profiles & Personalized Guidance</li>
+            <li>✔ Resume Analysis</li>
+            <li>✔ Events, Resources & Workshops</li>
+            <li>✔ Counselor/Admin Dashboard</li>
+            <li>✔ Simple Analytics & Progress Tracking</li>
+        </ul>
+    </div>
+</section>
+{% endblock %}

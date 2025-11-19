@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Analytics · SchoolCareers{% endblock %}
+{% block content %}
+<div class="grid md:grid-cols-2 gap-6">
+    <div class="bg-white p-5 rounded-xl shadow">
+        <h2 class="font-semibold mb-3">Progress</h2>
+        <canvas id="progressChart"></canvas>
+    </div>
+    <div class="bg-white p-5 rounded-xl shadow">
+        <h2 class="font-semibold mb-3">Overview</h2>
+        <ul class="space-y-2">
+            <li>Skills listed: <strong>{{ data.skills_count }}</strong></li>
+            <li>Events attended: <strong>{{ data.events_attended }}</strong></li>
+            <li>Assessments completed: <strong>{{ data.assessments_done }}</strong></li>
+        </ul>
+    </div>
+</div>
+<script>
+  const ctx = document.getElementById('progressChart');
+  new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Completed', 'Remaining'],
+      datasets: [{
+        data: [{{ data.progress }}, {{ 100 - data.progress }}]
+      }]
+    }
+  });
+</script>
+{% endblock %}
